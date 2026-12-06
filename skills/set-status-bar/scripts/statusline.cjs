@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 'use strict';
 // Claude Code status line:
-//   c 0.0% | 5h 1%  3h51m | 7d 15%  4d15h | Opus 5.5 | master
-// Context used, 5-hour and 7-day plan limits with time to reset, model, git branch.
+//   c 0.0% | 5h 1%  3h51m | 7d 15%  4d15h | Opus 5.5 (medium) | master
+// Context used, 5-hour and 7-day plan limits with time to reset, model (effort level), git branch.
+// The effort level comes from effort.level. It is left out when the model has no effort setting.
 // Everything comes from the JSON Claude Code pipes in on stdin. A segment it hasn't
 // sent yet (the limits, before the first reply of a session) is left out.
 const { execSync } = require('child_process');
@@ -79,7 +80,8 @@ const seven = data?.rate_limits?.seven_day;
 if (seven?.used_percentage != null) parts.push(`7d ${pctText(seven.used_percentage)}${untilReset(seven.resets_at, true)}`);
 
 const model = modelLabel();
-if (model) parts.push(`\x1b[97m${model}${RST}`);
+const effort = String(data?.effort?.level || '').trim();
+if (model) parts.push(`\x1b[97m${model}${effort ? ` (${effort})` : ''}${RST}`);
 
 const branch = gitBranch();
 if (branch) parts.push(`\x1b[96m${branch}${RST}`);
