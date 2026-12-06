@@ -1,6 +1,7 @@
 # Claude Code status line, for Windows machines without Node.js:
-#   c 0.0% | 5h 1%  3h51m | 7d 15%  4d15h | Opus 5.5 | main
-# Context used, 5-hour and 7-day plan limits with time to reset, model, git branch.
+#   c 0.0% | 5h 1%  3h51m | 7d 15%  4d15h | Opus 5.5 (medium) | main
+# Context used, 5-hour and 7-day plan limits with time to reset, model (effort level), git branch.
+# The effort level comes from effort.level. It is left out when the model has no effort setting.
 # Everything comes from the JSON Claude Code pipes in on stdin. A segment it hasn't
 # sent yet (the limits, before the first reply of a session) is left out.
 $ErrorActionPreference = 'SilentlyContinue'
@@ -50,6 +51,8 @@ if ($null -ne $five.used_percentage) { $parts += "5h $(PctText $five.used_percen
 $seven = $data.rate_limits.seven_day
 if ($null -ne $seven.used_percentage) { $parts += "7d $(PctText $seven.used_percentage)$(UntilReset $seven.resets_at $true)" }
 $model = ModelLabel
+$effort = "$($data.effort.level)".Trim()
+if ($model -and $effort) { $model = "$model ($effort)" }
 if ($model) { $parts += "$E[97m$model$RST" }
 
 $cwd = "$($data.workspace.current_dir)"

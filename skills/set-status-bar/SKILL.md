@@ -1,6 +1,6 @@
 ---
 name: set-status-bar
-description: Sets the Claude Code status line at the bottom of the terminal to show context used, the 5-hour and 7-day plan limits with time to reset, the model and the git branch, like "c 0.0% | 5h 1%  3h51m | 7d 15%  4d15h | Opus 5.5 | master". Use when someone asks to set up, install, fix or reset their status bar or status line.
+description: Sets the Claude Code status line at the bottom of the terminal to show context used, the 5-hour and 7-day plan limits with time to reset, the model with its effort level and the git branch, like "c 0.0% | 5h 1%  3h51m | 7d 15%  4d15h | Opus 5.5 (medium) | master". Use when someone asks to set up, install, fix or reset their status bar or status line.
 ---
 
 # Set the status bar
@@ -8,12 +8,12 @@ description: Sets the Claude Code status line at the bottom of the terminal to s
 Installs the status line for Claude Code in the terminal. When it's done, the bottom of every session shows:
 
 ```
-c 0.0% | 5h 1%  3h51m | 7d 15%  4d15h | Opus 5.5 | master
+c 0.0% | 5h 1%  3h51m | 7d 15%  4d15h | Opus 5.5 (medium) | master
 ```
 
 - `c`: how full this conversation's context is.
 - `5h` and `7d`: how much of the plan's 5-hour and weekly limits is used, and the time until each resets.
-- The model, then the git branch of the folder the session is in (left out outside a git repository).
+- The model with its effort level in parentheses (left out when the model has no effort setting), then the git branch of the folder the session is in (left out outside a git repository).
 
 Numbers are green under 50%, yellow from 50%, red from 80%. The limits show after the session's first reply: Claude Code only sends them then.
 
@@ -42,10 +42,10 @@ The person running this is probably not an engineer. Do every step yourself, exp
 5. **Test it** by sending it a sample of what Claude Code sends:
 
    ```
-   echo '{"model":{"display_name":"Opus 5.5"},"context_window":{"used_percentage":0},"rate_limits":{"five_hour":{"used_percentage":1,"resets_at":<now + 3h51m, in Unix seconds>},"seven_day":{"used_percentage":15,"resets_at":<now + 4d15h>}},"workspace":{"current_dir":"<a git repository>"}}' | node "<config>/statusline.cjs"
+   echo '{"model":{"display_name":"Opus 5.5"},"effort":{"level":"medium"},"context_window":{"used_percentage":0},"rate_limits":{"five_hour":{"used_percentage":1,"resets_at":<now + 3h51m, in Unix seconds>},"seven_day":{"used_percentage":15,"resets_at":<now + 4d15h>}},"workspace":{"current_dir":"<a git repository>"}}' | node "<config>/statusline.cjs"
    ```
 
-   It should print `c 0.0% | 5h 1%  3h51m | 7d 15%  4d15h | Opus 5.5 | <branch>`, with colors.
+   It should print `c 0.0% | 5h 1%  3h51m | 7d 15%  4d15h | Opus 5.5 (medium) | <branch>`, with colors.
 6. **Tell the person** it's set, and that it shows at the bottom of the terminal from the next message in this session, or in any new one.
 
 ## Undo
