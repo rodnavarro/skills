@@ -70,7 +70,45 @@ The owner is the human who sets the goal and says "go" for production. "Card" me
 - **Small fixes outside a feature** (a hotfix, a one-line config change) may go to `main` as one PR with a short QA look.
 - **Migrations:** when two branches make the same migration number, the second one generates its migration again after the first merges.
 - **Public repositories:** before a merge, scan the diff for client names and secrets. Neither ever goes into a public repository.
-- **Bypassing a review rule** needs the owner's yes, once per batch.
+- **Bypassing a review rule** needs the owner's yes, once per batch. A confirmed merge policy (below) that names bypass for a branch is that yes, for that branch only.
+
+### Merging and deploying: who approves, and how
+
+Each repository writes down, **per target branch** (`main` or `master`, staging, prod), one **policy** (who decides) and one **mechanism** (how the merge happens). The policies apply to merges into these targets. Small PRs into a feature branch follow the rules above.
+
+**Policies:**
+
+| Policy | Who decides | The agent may merge when |
+| --- | --- | --- |
+| `human-approves` | A named human, with an approval in the host (GitHub review or Azure DevOps vote). | The approval is on the PR. The agent then completes the merge. |
+| `qa-gate` | The gate. No human click. | All of these are true: the full end-to-end suite is green on the final change set; a QA agent that is not the author reviewed it and moved the card to In Staging; CI is green. |
+| `owner-ok-in-chat` | The owner, with an explicit OK in chat for this one change. | The agent has quoted the OK on the card. |
+
+**Mechanisms:**
+
+- **GitHub:** an approving review from a different account (the QA agent's account or a GitHub App). Or an admin bypass where the branch rule allows it (`gh pr merge --admin`), with the reason in the PR. GitHub does not accept an author's approval of their own PR.
+- **Azure DevOps:** a reviewer vote (+10) from a different identity, then complete. Or "complete with bypass", with a bypass reason, if the identity has the permission *Bypass policies when completing pull requests*.
+- **A branch with no rule** (the host or the plan does not offer one): a plain merge at the tested commit (`--match-head-commit`). Nothing stops a wrong merge there, so the policy is the only guard.
+- **Never:** an agent approves its own PR with the identity that wrote it. The one exception: the repository's policy says `owner-ok-in-chat` and the owner's OK is quoted. The agent's permission check may still refuse. Then ask the owner for the click.
+
+**Always:**
+
+- The card shows the policy used, the evidence (the end-to-end run, the QA review, or the owner's quote) and the PR link.
+- The deploy moves the card (In Staging or Done).
+- A merge policy does not replace the owner's go for production (section 8, rule 3). If a merge itself deploys to production, it needs that go.
+- **No confirmed policy for a target, no merge.** Ask the owner once, and write the answer into `product-factory.md`. A block marked "proposed" allows nothing yet.
+- **Write the policy before the first deploy.** One deploy stalled because no policy was written down: the agent could not approve its own Azure DevOps PR, its token had no bypass permission, and the owner had to click.
+
+**Merge policy block** (copy into the repository's `product-factory.md`):
+
+```markdown
+## Merge policy
+Rules: the `herdr-product-factory` skill, "Merging and deploying". Status: proposed, owner to confirm.
+
+| Repository and branch | Policy | Mechanism | Approving identity | Evidence on the card |
+| --- | --- | --- | --- | --- |
+| `org/repo` `main` | `qa-gate` | admin bypass, reason in the PR | none (the gate) | e2e run, QA verdict, CI run, PR link |
+```
 
 ## 6. Infrastructure and secrets
 
@@ -144,7 +182,7 @@ herdr is a terminal workspace that runs agents in panes. These rules add to the 
 
 This skill gives the rules. The repository gives the facts. Before you start:
 
-1. Read `product-factory.md` at the repository root. It should give: the team and lane names, the stacks and ports, the usage window and quotas, the model hints, the board and its project, the Telegram or other ping channel, the cloud identity, and the staging address.
+1. Read `product-factory.md` at the repository root. It should give: the merge policy block (section 5), the team and lane names, the stacks and ports, the usage window and quotas, the model hints, the board and its project, the Telegram or other ping channel, the cloud identity, and the staging address.
 2. Read the repository's `CLAUDE.md` for product-specific rules. Those win over this skill.
 3. **If a fact is missing, ask once** (a short list, each item with the default you will use), then write the answer into that repository's `product-factory.md` so the next agent does not ask again.
 4. Keep the two files separate. A rule that all products share goes in this skill. A fact about one product goes in its own file.
