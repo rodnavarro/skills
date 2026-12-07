@@ -37,9 +37,12 @@ When this skill offers more than one runner, ask the person which one to use, in
    4. creates the herdr workspace `main` with the tabs `coordinator` and `researcher`, each starting Claude Code in its folder.
 
    If a step fails, read its message, fix the cause, and run the installer again. Running it again is safe.
+
+   The status line needs Node.js, and a new computer often has none. If the installer says it skipped the status line, follow the `set-status-bar` skill (`skills/set-status-bar/SKILL.md` in this repository) to the end. It installs Node.js and then the status line.
 3. **Check the result.**
    - `herdr --version` and `claude --version` both answer. On Windows, a new install may not be on this terminal's PATH yet: then use the full path the installer printed.
    - `herdr workspace list` shows `main`, and `herdr tab list --workspace <its id>` shows `coordinator` and `researcher`.
+   - `~/.claude/settings.json` (or `$CLAUDE_CONFIG_DIR/settings.json`) has a `statusLine`.
 4. **Add crew members, if the person asked for any** (for example the book's Day 30 "Monday digest"). For each one:
    1. Pick a short folder name (for example `monday-digest`) and create `~/agents/<name>/CLAUDE.md`. Write its role there in plain words: its job, what it reads, what it gives back and to whom, and when it works (for example "every Monday at 7 a.m."). Add: "Before you send, post, pay or delete anything, ask the coordinator."
    2. Add the tab: `herdr tab create --workspace <main id> --label "<Name>" --cwd <its folder>`.
