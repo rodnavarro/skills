@@ -100,14 +100,14 @@ The owner works from one board. Each milestone has one card there. The card is b
 
 Stages, in order:
 
-**Backlog > Ready > In Progress > Ready for Human Testing (Local) > In Staging > Ready for Prod > Done**, plus **Obsolete** (dropped, with a one-line reason).
+**Backlog > Ready > In Progress > Ready for Local Testing > In Staging > Ready for Prod > Done**, plus **Obsolete** (dropped, with a one-line reason).
 
 | Stage | Meaning | Who moves it |
 | --- | --- | --- |
 | Backlog | An idea or untriaged work. | Anyone |
 | Ready | Scoped, with "done when" boxes. Next to start. | Coordinator |
 | In Progress | A team is working on it. Ball = Team. | The agent that starts it |
-| Ready for Human Testing (Local) | Works on the local stack. The owner tests it. | The agent, after its own end-to-end pass |
+| Ready for Local Testing | Works on the local stack. The owner tests it. | The agent, after its own end-to-end pass |
 | In Staging | Deployed to staging. Agents and humans test it there. | The coordinator, after deploy |
 | Ready for Prod | Passed staging. Deploys when the owner says go. | The agent, after staging passes |
 | Done | Shipped and verified. | The agent, after the owner's go and the deploy |
