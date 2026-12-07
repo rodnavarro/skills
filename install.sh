@@ -7,7 +7,7 @@
 #   1. Installs Claude Code and herdr, if they're missing.
 #   2. Sets herdr's theme to catppuccin (only when you haven't picked one).
 #   3. Adds the status line to Claude Code: c 25% | 5h 17%  3h51m | 7d 21%  2d2h | Opus 5.5 | main
-#      (needs Node.js; skipped with a note when it isn't installed).
+#      (installs Node.js first when it's missing: Homebrew on a Mac, ~/.local on Linux).
 #   4. Creates the herdr workspace "main" with two tabs, "coordinator" and "researcher",
 #      each starting Claude Code in its own folder under ~/agents with its role in CLAUDE.md.
 #
@@ -75,7 +75,35 @@ fi
 # --- 3. Claude Code status line ---------------------------------------------------------------
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 mkdir -p "$CLAUDE_DIR"
-if command -v node >/dev/null; then
+# The status line runs on Node.js. Install it when it's missing: Homebrew on a Mac,
+# the official Node.js LTS build in ~/.local on Linux (no sudo needed).
+# A node that is there but doesn't run (a missing system library) counts as missing.
+node_ok() { command -v node >/dev/null && node --version >/dev/null 2>&1; }
+if ! node_ok; then
+  if [ "$(uname -s)" = Darwin ]; then
+    if command -v brew >/dev/null; then say "Installing Node.js (for the status line)"; brew install node >/dev/null || true; fi
+  else
+    case "$(uname -m)" in x86_64) NODE_ARCH=x64 ;; aarch64|arm64) NODE_ARCH=arm64 ;; *) NODE_ARCH= ;; esac
+    NODE_VERSION=$(curl -fsSL https://nodejs.org/dist/index.json | tr '{' '
+' | grep -v '"lts":false' | grep -o '"version":"v[0-9.]*"' | head -1 | cut -d'"' -f4 || true)
+    if [ -n "$NODE_ARCH" ] && [ -n "$NODE_VERSION" ]; then
+      say "Installing Node.js $NODE_VERSION in ~/.local (for the status line)"
+      NODE_HOME="$HOME/.local/share/nodejs"
+      mkdir -p "$NODE_HOME" "$HOME/.local/bin"
+      if curl -fsSL "https://nodejs.org/dist/$NODE_VERSION/node-$NODE_VERSION-linux-$NODE_ARCH.tar.gz" | tar -xz -C "$NODE_HOME" --strip-components=1; then
+        for b in node npm npx; do ln -sf "$NODE_HOME/bin/$b" "$HOME/.local/bin/$b"; done
+        export PATH="$HOME/.local/bin:$PATH"
+        if ! node_ok; then
+          note "Node.js does not run here: $(node --version 2>&1 | head -1)"
+          note "On Debian or Ubuntu, \`sudo apt install libatomic1\` usually fixes it. Then run this again."
+          for b in node npm npx; do rm -f "$HOME/.local/bin/$b"; done
+          rm -rf "$NODE_HOME"
+        fi
+      fi
+    fi
+  fi
+fi
+if node_ok; then
   asset skills/set-status-bar/scripts/statusline.cjs > "$CLAUDE_DIR/statusline.cjs"
   SETTINGS="$CLAUDE_DIR/settings.json"
   COMMAND="node \"$CLAUDE_DIR/statusline.cjs\""
@@ -93,7 +121,7 @@ if command -v node >/dev/null; then
       fs.writeFileSync(file, JSON.stringify(s, null, 2) + "\n");' "$SETTINGS" "$COMMAND"
   fi
 else
-  say "Status line skipped: it needs Node.js (https://nodejs.org). Install it and run this again."
+  say "Status line skipped: it needs Node.js, and the install did not work. Install it from https://nodejs.org and run this again."
 fi
 
 # --- 4. The workspace: main, with a coordinator and a researcher --------------------------------
