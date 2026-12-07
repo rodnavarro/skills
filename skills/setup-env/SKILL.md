@@ -38,7 +38,7 @@ When this skill offers more than one runner, ask the person which one to use, in
 
    If a step fails, read its message, fix the cause, and run the installer again. Running it again is safe.
 
-   The status line needs Node.js, and a new computer often has none. If the installer says it skipped the status line, follow the `set-status-bar` skill (`skills/set-status-bar/SKILL.md` in this repository) to the end. It installs Node.js and then the status line.
+   The status line needs Node.js on macOS and Linux. The installer installs it when it is missing (on Linux in `~/.local`, with no password). It cannot do this on a Mac without Homebrew: if it says it skipped the status line, follow the `set-status-bar` skill (`skills/set-status-bar/SKILL.md` in this repository) to the end, which installs Node.js and then the status line. Windows needs no Node.js for it.
 3. **Check the result.**
    - `herdr --version` and `claude --version` both answer. On Windows, a new install may not be on this terminal's PATH yet: then use the full path the installer printed.
    - `herdr workspace list` shows `main`, and `herdr tab list --workspace <its id>` shows `coordinator` and `researcher`.
