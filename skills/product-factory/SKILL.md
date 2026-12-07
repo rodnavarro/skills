@@ -86,11 +86,12 @@ The owner is the human who sets the goal and says "go" for production. "Card" me
 - **Each milestone has its end state written as "done when" boxes** in its story. Done means every box is checked.
 - **Everything works locally before anything is deployed** to a cluster, unless the owner says otherwise.
 - **The owner's asks are collected and asked once,** each with a default the work goes on with.
+- **The board is the backbone; messages are only a view of it.** Move the card first, then report. Every status and ping links the cards it talks about. Work that a message names but the board does not show is a defect: fix the board in the same tick. (The owner once got progress and a staging deploy by Telegram while the board stayed weeks out of date, and had to rebuild it by hand.)
 - **Each hour, on the hour,** the coordinator sends the owner a status:
   - first the usage line: the window's percentage now, where it ends at this pace, and the action taken (lanes started or paused);
-  - every milestone, with ✅ when reached;
+  - every milestone, with ✅ when reached, read from the board: the cards per stage, with links;
   - an ETA, and what each milestone waits on;
-  - **an efficiency check:** look for waste in the last hour, fix one thing in the same tick, and report in one line what you found and changed. Look for QA depth that does not match the risk (a full review of a docs or config PR), a stack started per PR where one per batch would do, stacked PRs that conflict after a squash, long relays through the coordinator, idle agents, and a check that cannot prove anything before the deploy.
+  - **an efficiency check:** look for waste in the last hour, fix one thing in the same tick, and report in one line what you found and changed. **Always check board drift first:** a merged PR whose issue is still open, a card In Progress with no commit or comment for a day, work deployed to staging whose card is not In Staging, a card waiting on the owner without Ball = Me. Fix every drift you find in the same tick. Look for QA depth that does not match the risk (a full review of a docs or config PR), a stack started per PR where one per batch would do, stacked PRs that conflict after a squash, long relays through the coordinator, idle agents, and a check that cannot prove anything before the deploy.
 - **Ping the owner (a standalone message, for example Telegram)** when a direct ask is done (what was asked, the result, any link) and when any work is blocked on the owner (what is blocked, why, the one action needed). Send it as soon as the block is known. The message must make sense without the thread.
 
 ## 8. Card stages (the agent moves its own card)
@@ -114,12 +115,14 @@ Stages, in order:
 
 Rules:
 
+0. **No work without a card.** A lane starts by moving its card to In Progress. Work found on the way gets a card before it is built.
 1. **The agent moves the card to the next stage itself,** as soon as the exit condition is true. It does not wait to be asked. It goes all the way to Done, or until it needs the owner.
 2. **When it waits on the owner,** set **Ball = Me** and comment what to test, where (the address or the stack command), the checkboxes, and the decisions the owner must make. When the work goes on, set **Ball = Team**.
 3. **Ready for Prod does not deploy by itself.** Deploy when the owner says go.
-4. **When the card is Done,** close the issue **with evidence:** the merged PRs, the commit on `main`, and the tests that ran. A comment with only "done" is not enough.
-5. The agent's GitHub login needs the `project` scope to move cards. If it is missing, ask the owner once.
-6. A card that is dropped goes to Obsolete, with a one-line reason.
+4. **The PR that finishes an issue says `Closes #N`.** A PR that does part of it says `Part of #N` and ticks the matching box in the issue. A deploy to staging moves its cards to In Staging in the same step.
+5. **When the card is Done,** close the issue **with evidence:** the merged PRs, the commit on `main`, and the tests that ran. A comment with only "done" is not enough.
+6. The agent's GitHub login needs the `project` scope to move cards. If it is missing, ask the owner once.
+7. A card that is dropped goes to Obsolete, with a one-line reason.
 
 ## If you run on herdr
 
