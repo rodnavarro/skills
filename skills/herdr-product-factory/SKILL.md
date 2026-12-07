@@ -1,5 +1,5 @@
 ---
-name: product-factory
+name: herdr-product-factory
 description: Rules for a team of AI agents that builds a product: coordinator, developer and QA roles, models and usage limits, who runs which tests, pull requests and merges, secrets, hourly reporting, and the board stages an agent moves a card through, from Backlog to Done. Use when starting or running an agent team on a product, when an agent asks how to hand work to QA or when to merge, or when a card must change stage. Also covers running the team in herdr panes.
 ---
 
