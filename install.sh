@@ -77,7 +77,9 @@ CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 mkdir -p "$CLAUDE_DIR"
 # The status line runs on Node.js. Install it when it's missing: Homebrew on a Mac,
 # the official Node.js LTS build in ~/.local on Linux (no sudo needed).
-if ! command -v node >/dev/null; then
+# A node that is there but doesn't run (a missing system library) counts as missing.
+node_ok() { command -v node >/dev/null && node --version >/dev/null 2>&1; }
+if ! node_ok; then
   if [ "$(uname -s)" = Darwin ]; then
     if command -v brew >/dev/null; then say "Installing Node.js (for the status line)"; brew install node >/dev/null || true; fi
   else
@@ -91,11 +93,17 @@ if ! command -v node >/dev/null; then
       if curl -fsSL "https://nodejs.org/dist/$NODE_VERSION/node-$NODE_VERSION-linux-$NODE_ARCH.tar.gz" | tar -xz -C "$NODE_HOME" --strip-components=1; then
         for b in node npm npx; do ln -sf "$NODE_HOME/bin/$b" "$HOME/.local/bin/$b"; done
         export PATH="$HOME/.local/bin:$PATH"
+        if ! node_ok; then
+          note "Node.js does not run here: $(node --version 2>&1 | head -1)"
+          note "On Debian or Ubuntu, \`sudo apt install libatomic1\` usually fixes it. Then run this again."
+          for b in node npm npx; do rm -f "$HOME/.local/bin/$b"; done
+          rm -rf "$NODE_HOME"
+        fi
       fi
     fi
   fi
 fi
-if command -v node >/dev/null; then
+if node_ok; then
   asset skills/set-status-bar/scripts/statusline.cjs > "$CLAUDE_DIR/statusline.cjs"
   SETTINGS="$CLAUDE_DIR/settings.json"
   COMMAND="node \"$CLAUDE_DIR/statusline.cjs\""
