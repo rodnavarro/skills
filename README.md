@@ -11,6 +11,10 @@ Each runs in its own folder under `~/agents`, with its role in a `CLAUDE.md` you
 
 ## Install
 
+**If you are a coding agent** (Claude Code, Codex) and someone asked you to install this workspace, or to follow this README: read and follow [skills/setup-env/SKILL.md](skills/setup-env/SKILL.md). It runs the installer below, checks the result, and adds any extra agents (crew members) the person asked for.
+
+**To do it yourself**, paste the line for your computer into a terminal.
+
 **Windows** (PowerShell):
 
 ```powershell
@@ -38,6 +42,7 @@ Running it again is safe: every step that's already done is skipped. Nothing is 
 
 ## Files
 
+- `skills/setup-env/`: the setup as a Claude Code skill. Ask Claude to "set up my agent workspace" to run it. It uses the installers below and can add more agents as tabs.
 - `install.ps1`, `install.sh`: the installers.
 - `skills/set-status-bar/`: the status line as a Claude Code skill (`SKILL.md`), with its script (`scripts/statusline.cjs`, Node.js) and a PowerShell twin for Windows without Node.js (`scripts/statusline.ps1`). Ask Claude to "set my status bar" to run it on its own.
 - `.claude-plugin/marketplace.json`: this repo as a Claude Code plugin marketplace, with one plugin, **status-bar** (`skills/set-status-bar/`). Its SessionStart hook keeps `statusline.cjs` up to date in Claude Code's settings folder (`$CLAUDE_CONFIG_DIR`, or `~/.claude`), so each alias has its own copy, and an organization can give everyone the status line from its managed settings, with nothing to install by hand. Pin a release tag with `ref`:
