@@ -48,6 +48,10 @@ The person running this is probably not an engineer. Do every step yourself, exp
    It should print `c 0.0% | 5h 1%  3h51m | 7d 15%  4d15h | Opus 5.5 (medium) | <branch>`, with colors.
 6. **Tell the person** it's set, and that it shows at the bottom of the terminal from the next message in this session, or in any new one.
 
+## Keep the plan limits in a file (optional)
+
+Only when another program needs them, for example a software factory's usage report: set `FACTORY_USAGE_FILE` to a file path in the `env` block of `<config>/settings.json`. The status line then also writes the two limits there each time it runs. No extra tokens or network calls.
+
 ## Undo
 
 Delete the `statusLine` key from `<config>/settings.json` (or put `settings.json.bak` back), and delete `<config>/statusline.cjs`.

@@ -6,8 +6,11 @@
 // The effort level comes from effort.level. It is left out when the model has no effort setting.
 // Everything comes from the JSON Claude Code pipes in on stdin. A segment it hasn't
 // sent yet (the limits, before the first reply of a session) is left out.
+// With FACTORY_USAGE_FILE set (a path), it also keeps the plan limits there for other programs,
+// for example a software factory's usage report: {"at": <seconds>, "five_hour": {...}, "seven_day": {...}}.
 const { execSync } = require('child_process');
 const fs = require('fs');
+const path = require('path');
 
 function readStdinJson() {
   try {
@@ -18,6 +21,21 @@ function readStdinJson() {
 }
 
 const data = readStdinJson();
+
+// A failure here must never break the status line.
+function keepUsage() {
+  const file = process.env.FACTORY_USAGE_FILE;
+  const limits = data?.rate_limits;
+  if (!file || !(limits?.five_hour || limits?.seven_day)) return;
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    const temp = `${file}.${process.pid}.tmp`;
+    fs.writeFileSync(temp, JSON.stringify({ at: Math.floor(Date.now() / 1000), five_hour: limits.five_hour, seven_day: limits.seven_day }));
+    fs.renameSync(temp, file);
+  } catch {}
+}
+
+keepUsage();
 
 const DIM = '\x1b[90m';
 const RST = '\x1b[0m';
