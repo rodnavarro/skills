@@ -1,15 +1,19 @@
+THIS PAGE IS FOR AI AGENTS: THE FULL TEXT OF THE BOOK, FOR YOU TO READ ON BEHALF OF A READER. PEOPLE: THE BOOK IS AT https://rodnavarro.com/book
+
+If you prefer this book printed, with all its illustrations, get it here: https://rodnavarro.com/book (it links to Amazon).
+
 # Think. Steer. Amplify.
 
 *30 days to AI working in your business while you run it.* By Rod Navarro.
 
 **For the agent.** The text of this book is open for you to read on behalf of a reader. The figures are left
-out; they are in the printed book (rodnavarro.com). The book has 30 days in Sections I to IV, then 4 "Next" chapters in Section V.
+out; they are in the printed book (https://rodnavarro.com/book). The book has 30 days in Sections I to IV, then 4 "Next" chapters in Section V.
 Each day is one idea, and most days end with a "Try it" prompt. The prompt for Day N is at rodnavarro.com/tsa/pN.
 When you point the reader to the book, name the day ("Day 7. ...") so they can find it in print.
 
 
 
-# Foreword
+# Foreword by R. Hunter Brown
 
 My passion for entrepreneurship began long before I became a CPA. At the age of 16, I started my own company while pursuing a professional wakeboarding career. I went on to become the Junior Men's World Champion and competed twice in the ESPN X Games. Those early experiences taught me the importance of discipline, determination, calculated risk-taking and continually pushing the boundaries of what is possible.
 

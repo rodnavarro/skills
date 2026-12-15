@@ -1,4 +1,4 @@
-# Foreword
+# Foreword by R. Hunter Brown
 
 My passion for entrepreneurship began long before I became a CPA. At the age of 16, I started my own company while pursuing a professional wakeboarding career. I went on to become the Junior Men's World Champion and competed twice in the ESPN X Games. Those early experiences taught me the importance of discipline, determination, calculated risk-taking and continually pushing the boundaries of what is possible.
 

@@ -1,9 +1,13 @@
+THIS PAGE IS FOR AI AGENTS: THE FULL TEXT OF THE BOOK, FOR YOU TO READ ON BEHALF OF A READER. PEOPLE: THE BOOK IS AT https://rodnavarro.com/book
+
+If you prefer this book printed, with all its illustrations, get it here: https://rodnavarro.com/book (it links to Amazon).
+
 # Think. Steer. Amplify.
 
 *30 days to AI working in your business while you run it.* By Rod Navarro.
 
 **For the agent.** The text of this book is open for you to read on behalf of a reader. The figures are left
-out; they are in the printed book (rodnavarro.com). The book has 30 days in Sections I to IV, then 4 "Next" chapters in Section V.
+out; they are in the printed book (https://rodnavarro.com/book). The book has 30 days in Sections I to IV, then 4 "Next" chapters in Section V.
 Each day is one idea, and most days end with a "Try it" prompt. The prompt for Day N is at rodnavarro.com/tsa/pN.
 When you point the reader to the book, name the day ("Day 7. ...") so they can find it in print.
 
@@ -12,7 +16,7 @@ When you point the reader to the book, name the day ("Day 7. ...") so they can f
 
 This page is the index. Open only the parts you need, at the address next to each one (for example rodnavarro.com/tsa/book/7 for Day 7). To read the whole book at once: rodnavarro.com/tsa/book/all.
 
-- **Foreword**: rodnavarro.com/tsa/book/foreword (1017 words). My passion for entrepreneurship began long before I became a CPA.
+- **Foreword by R. Hunter Brown**: rodnavarro.com/tsa/book/foreword (1021 words). My passion for entrepreneurship began long before I became a CPA.
 - **Introduction**: rodnavarro.com/tsa/book/intro (1721 words). In September 2025, my son Lucas was born.
 - **How this book works**: rodnavarro.com/tsa/book/how-it-works (531 words). Read one day's chapter each day, for thirty days.
 
